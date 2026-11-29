@@ -21,11 +21,16 @@ METRICS = {
 @st.cache_data
 def load_data():
     columns = ["location", "date", *METRICS.values()]
-    return pd.read_csv(
+
+    data = pd.read_csv(
         COVID_DATA_URL,
         usecols=columns,
         parse_dates=["date"],
     )
+
+    data["new_cases"] = data["new_cases"].fillna(0)
+
+    return data
 
 
 # Load the COVID dataset into a Pandas DataFrame.
